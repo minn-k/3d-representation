@@ -1,57 +1,144 @@
 <!doctype html>
 <html lang="ko">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0c0e0d"><meta name="description" content="권상민의 3D 비전·그래픽스 연구 포트폴리오. APG-GS 실시간 변형 영상, 의료 볼륨 시뮬레이션 실험, Qt/OpenGL 볼륨 렌더링을 살펴보세요.">
-<meta property="og:title" content="권상민 | Interactive 3D Graphics"><meta property="og:description" content="3D Gaussian Splatting과 의료 볼륨을 사용자가 직접 조작할 수 있게 만드는 연구."><meta property="og:type" content="website"><meta property="og:image" content="https://minn-k.github.io/3d-representation/portfolio/assets/chair_posshape.jpg">
-<title>권상민 | Interactive 3D Graphics</title><link rel="icon" href="data:,"><link rel="stylesheet" href="style.css?v=b1430ba8"><script src="portfolio.js" defer></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="권상민의 APG-GS, Qt-VDR, Generative 3DGS 연구 영상">
+  <meta property="og:title" content="Sangmin Kwon · Research Portfolio">
+  <meta property="og:description" content="APG-GS · Qt-VDR · Generative 3DGS">
+  <meta name="theme-color" content="#fafaf8">
+  <title>Sangmin Kwon · Research Portfolio</title>
+  <link rel="icon" href="data:,">
+  <style>
+    :root { color-scheme: light; --ink: #1c211e; --muted: #525b54; --rule: #d7dcd5; }
+    * { box-sizing: border-box; }
+    html { background: #fafaf8; scroll-padding-top: 1.5rem; }
+    body { margin: 0; color: var(--ink); font: 1rem/1.5 Inter, "Segoe UI", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; }
+    header, main { width: min(1120px, calc(100% - 8vw)); margin-inline: auto; }
+    header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 76px; border-bottom: 1px solid var(--rule); }
+    h1, h2, h3, figure { margin: 0; }
+    h1 { font-size: 1.18rem; font-weight: 650; letter-spacing: -.048em; }
+    nav { display: flex; align-items: center; flex-wrap: wrap; gap: 1.5rem; }
+    nav a { color: var(--muted); text-decoration: none; font-size: .88rem; font-weight: 550; }
+    nav a:hover, nav a:focus-visible { color: var(--ink); text-decoration: underline; text-underline-offset: .28em; }
+    a:focus-visible, video:focus-visible { outline: 2px solid #296b45; outline-offset: 4px; }
+    section { padding: clamp(2.25rem, 5vw, 4.4rem) 0; border-bottom: 1px solid var(--rule); }
+    section:last-child { border: 0; }
+    h2 { font-size: clamp(2rem, 4vw, 3.25rem); line-height: 1.1; font-weight: 600; letter-spacing: -.065em; margin-bottom: clamp(1rem, 2.2vw, 1.65rem); }
+    h3 { font-size: 1.06rem; line-height: 1.3; font-weight: 630; letter-spacing: -.035em; margin-bottom: .7rem; }
+    video { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: contain; background: #080909; border-radius: 5px; }
+    #apg-gs video { aspect-ratio: 1920 / 1048; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
+    .three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .series + .series { margin-top: 2.25rem; }
+    figcaption { margin-top: .52rem; color: var(--muted); font-size: .92rem; font-weight: 580; word-break: keep-all; }
+    @media (max-width: 680px) {
+      header, main { width: calc(100% - 2.25rem); }
+      header { min-height: 68px; flex-wrap: wrap; gap: .45rem 1rem; padding-block: .85rem; }
+      nav { gap: .8rem; }
+      nav a { font-size: .81rem; }
+      .grid, .three { grid-template-columns: 1fr; gap: 1.4rem; }
+      section { padding-block: 2.15rem; }
+      .series + .series { margin-top: 1.7rem; }
+    }
+  </style>
 </head>
-<body id="top"><a class="skip" href="#work">프로젝트로 건너뛰기</a>
-<header><div class="wrap nav"><a class="brand" href="#top"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Sangmin Kwon</a><nav aria-label="주 메뉴"><a href="#work">프로젝트</a><a href="#papers">논문</a><a class="github" href="https://github.com/minn-k">GitHub</a></nav></div></header>
-<main><section class="hero" aria-labelledby="hero-title"><div class="wrap hero-grid"><div class="intro"><p class="eyebrow"><span class="rule"></span> Research portfolio</p><h1 id="hero-title" lang="en">Interactive<br><em>3D Graphics.</em></h1><p class="by">권상민 <span>/</span> 컴퓨터공학 석사</p><p class="lead">사진으로 복원한 3D 장면과 CT 볼륨을 손으로 당기고 움직여 볼 수 있도록, 변형 알고리즘과 GPU 렌더러를 개발합니다.</p><a class="primary" href="#film"><span class="play" aria-hidden="true"></span>실제 변형 영상 보기</a></div>
-<figure class="hero-figure"><div class="stage"><img class="chair" id="chair" width="958" height="764" src="assets/chair_posshape.jpg" alt="좌석을 앞으로 당긴 녹색 의자의 3D Gaussian Splatting 렌더링"><span class="corner tl" aria-hidden="true"></span><span class="corner tr" aria-hidden="true"></span><span class="corner bl" aria-hidden="true"></span><span class="corner br" aria-hidden="true"></span></div>
-<figcaption><div><span class="cap-title">APG-GS</span><span class="cap-sub">의자 장면 · 변형 비교</span></div><div class="toggle" role="group" aria-label="의자 장면 비교"><button type="button" data-chair="rest" aria-pressed="false">원본</button><button type="button" data-chair="deformed" aria-pressed="true">변형 후</button></div></figcaption></figure></div></section>
-
-<section class="work wrap" id="work" aria-labelledby="work-title"><div class="section-heading"><p class="overline">Selected work</p><h2 id="work-title">연구 프로젝트</h2></div>
-<article class="featured"><div class="project-copy"><p class="category">Gaussian splatting</p><h3>APG-GS</h3><p class="subtitle">사진으로 만든 3D 장면을 실시간으로 변형하기</p><p>의자의 좌석을 당기면 가우시안 사이의 간격이 벌어져 표면이 찢어진 듯 보입니다. 위치·방향·크기·색 특성이 비슷한 가우시안을 그래프로 연결하고, 드래그한 지점의 움직임을 이웃으로 전달했습니다.</p><p>주변의 변형을 추정해 각 가우시안의 방향과 크기까지 갱신하면서 늘어난 표면이 이어지도록 했습니다.</p><div class="chips"><span>C++</span><span>CUDA</span><span>SIBR</span><span>ChainMail</span></div><div class="links"><a href="https://doi.org/10.1109/MCG.2026.3724875">IEEE 논문</a><a href="https://github.com/minn-k/apg-gs-chainmail">공개 구현 코드</a></div></div>
-<figure class="film" id="film"><div class="screen"><iframe src="https://www.youtube-nocookie.com/embed/zsmU4-cn7YI" title="APG-GS Demo – Mesh-free Structural Deformation" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><figcaption><div><b>APG-GS 실제 변형 시연 · 1분 33초</b><span>메시 없이 3D 가우시안 장면 조작하기</span></div><a href="https://www.youtube.com/watch?v=zsmU4-cn7YI">YouTube에서 보기</a></figcaption></figure></article>
-<div class="comparison"><div class="comparison-title"><h4>표면이 어떻게 달라질까?</h4><p>같은 의자에서 좌석 앞쪽과 다리 사이를 비교해 보세요.</p></div><div class="frames">
-<figure><img src="assets/chair_posonly.jpg" alt="변형되지 않은 의자 좌석" loading="lazy" width="772" height="777"><figcaption>변형 전</figcaption></figure>
-<figure><img src="assets/chair_rest.jpg" alt="위치만 갱신해 좌석 앞쪽이 늘어지고 흐트러진 의자" loading="lazy" width="902" height="774"><figcaption>위치만 갱신</figcaption></figure>
-<figure><img src="assets/chair_posshape.jpg" alt="가우시안의 방향과 크기도 갱신해 늘어난 좌석 표면이 이어진 의자" loading="lazy" width="958" height="764"><figcaption><span class="key"></span>위치와 공분산 갱신</figcaption></figure>
-</div></div>
-
-<section class="gallery" aria-labelledby="gallery-title"><div class="gallery-heading"><div><p class="category">Demo archive</p><h3 id="gallery-title">장면별 시연 영상</h3></div><a href="https://github.com/minn-k/3d-representation">생성형 3D 실험 코드</a></div>
-<div class="gallery-grid"><div class="player-frame"><video id="gallery-player" src="assets/letters_drop.mp4" poster="assets/letters_drop.jpg" preload="none" controls playsinline muted aria-label="문자 낙하와 충돌"></video></div><div class="clip-info"><label for="clip-select">영상 선택 · 11편</label><select id="clip-select"><optgroup label="생성형 3D · 물리 실험">
-<option value="letters_drop" data-description="생성한 입체 글자가 바닥에 닿는 순간과 튀어 오른 뒤의 자세를 볼 수 있습니다.">문자 낙하와 충돌</option>
-<option value="robot_part_shake" data-description="왼쪽은 물성을 하나로 설정한 결과이고, 오른쪽은 몸통과 팔에 서로 다른 강성을 적용한 결과입니다. 팔 끝의 움직임을 비교해 보세요.">로봇의 부위별 흔들림</option>
-</optgroup>
-<optgroup label="생성형 3D · 편집">
-<option value="gen_bear_edit" data-description="생성된 곰 인형의 가우시안을 약 10만 개로 재최적화한 뒤, 한 지점을 당길 때 주변 형상이 함께 변하는 모습을 보여줍니다.">곰 인형 당기기</option>
-<option value="gen_plant_edit" data-description="가지와 잎처럼 얇은 구조가 많은 생성 장면에서, 선택한 부위의 움직임이 주변으로 전달되는 모습을 보여줍니다.">화분 당기기</option>
-<option value="gen_robot_edit" data-description="생성한 로봇의 한 지점을 당긴 뒤 가우시안 위치와 모양을 함께 갱신한 결과입니다.">로봇 당기기</option>
-</optgroup>
-<optgroup label="생성형 3D · 부위 분할">
-<option value="robot_sem_parts" data-description="왼쪽의 원래 색과 오른쪽의 부위별 색을 대조하면 각 가우시안에 어떤 부위가 배정되었는지 확인할 수 있습니다.">로봇의 부위 분할</option>
-<option value="bear_sem_parts" data-description="같은 곰 인형을 회전시키며 원래 색과 부위별 라벨을 나란히 비교합니다.">곰 인형의 부위 분할</option>
-</optgroup>
-<optgroup label="생성형 3D · 회전 보기">
-<option value="gen_bear_turntable" data-description="한 장의 이미지로 생성한 3D 가우시안 곰 인형을 여러 방향에서 확인합니다.">곰 인형 회전</option>
-<option value="gen_plant_turntable" data-description="한 장의 이미지로 생성한 화분의 가지와 잎을 여러 방향에서 확인합니다.">화분 회전</option>
-<option value="gen_robot_turntable" data-description="한 장의 이미지로 생성한 로봇의 앞·옆·뒷모습을 확인합니다.">로봇 회전</option>
-</optgroup>
-<optgroup label="APG-GS · 원 연구">
-<option value="prior_research_demo" data-description="여러 장면에 적용한 APG-GS 변형 시연입니다. 같은 편집 방식이 서로 다른 형상에서 어떻게 보이는지 확인할 수 있습니다.">SIBR 뷰어의 실시간 변형</option>
-</optgroup></select><p class="clip-group" id="clip-group">생성형 3D · 물리 실험</p><h4 id="clip-title">문자 낙하와 충돌</h4><p id="clip-desc">생성한 입체 글자가 바닥에 닿는 순간과 튀어 오른 뒤의 자세를 볼 수 있습니다.</p><a id="clip-link" href="assets/letters_drop.mp4">영상 파일 열기</a></div></div></section>
-
-<article class="project-row"><div class="project-copy"><p class="category">Volume simulation</p><h3>Inertia-ChainMail</h3><p class="subtitle">손을 뗀 뒤에도 이어지는 연조직의 움직임</p><p>기존 ChainMail은 입력이 끝나면 조직의 움직임도 곧바로 멈췄습니다. 격자점마다 속도를 별도로 저장하고 점탄성 감쇠를 적용해 피부·근육·뼈가 서로 다른 속도로 가라앉도록 했습니다.</p><p>치과 CBCT 뷰어에는 nnU-Net v2의 44클래스 분할 결과를 연결했습니다. 볼륨이 변형될 때 라벨도 같은 위치에서 다시 읽어 조직의 경계를 따라가게 했습니다.</p><div class="chips"><span>C++</span><span>CUDA</span><span>Qt</span><span>nnU-Net v2</span></div><div class="links"><a href="https://doi.org/10.15701/kcgs.2026.32.3.35">연조직 시뮬레이션 논문</a></div></div>
-<figure class="bench"><div class="panelmeta">Simulation benchmark</div><h4>프레임당 시뮬레이션 시간</h4><p class="bench-setup">복부 CT · 격자점 1,228,800개 · RTX 4070</p><div class="bar"><div><span>기본 ChainMail</span><strong>2.64 ms</strong></div><div class="track"><i style="width:75.43%"></i></div></div><div class="bar"><div><span>관성 + 선형 감쇠</span><strong>3.23 ms</strong></div><div class="track"><i style="width:92.29%"></i></div></div><div class="bar highlight"><div><span>관성 + 점탄성 감쇠</span><strong>3.15 ms</strong></div><div class="track"><i style="width:90%"></i></div></div><figcaption>논문 표 3의 시뮬레이션 단계 합계. 렌더링 시간은 제외했습니다.</figcaption></figure></article>
-
-<article class="project-row last"><div class="project-copy"><p class="category">Volume rendering</p><h3>QTVDR</h3><p class="subtitle">볼륨 내부를 탐색하는 Qt/OpenGL 뷰어</p><p>화면의 각 픽셀에서 광선을 쏘고, 광선이 통과하는 복셀의 색과 불투명도를 차례로 합성하는 GPU 레이 캐스팅을 구현했습니다.</p><p>색·투명도 전달함수와 앞쪽 절단면을 슬라이더로 바꿀 수 있습니다. 별도의 메시 화면에서는 같은 형상을 정면·측면·상단·원근 시점으로 확인할 수 있습니다.</p><div class="chips"><span>C++</span><span>Qt</span><span>OpenGL</span><span>GLSL</span></div></div>
-<figure class="volume"><div class="volume-view"><span class="panelmeta">Volume clipping</span><canvas id="phantom" width="208" height="208" role="img" aria-label="앞쪽을 잘라 내부의 구와 고리를 드러낸 합성 볼륨 렌더링"></canvas></div><div class="volume-control"><label for="clip">앞쪽 절단 깊이</label><output id="clip-value" for="clip">36%</output><input id="clip" type="range" min="0" max="95" value="36" aria-label="앞쪽 절단 깊이"></div><figcaption>QTVDR의 절단 원리를 재현한 웹 데모 · 합성 볼륨</figcaption></figure></article>
-</section>
-<section class="papers" id="papers" aria-labelledby="papers-title"><div class="wrap papers-grid"><div class="section-heading"><p class="overline">Publications</p><h2 id="papers-title">관련 논문</h2></div><div class="paper-list">
-<a href="https://doi.org/10.1109/MCG.2026.3724875"><span class="venue">IEEE Computer Graphics and Applications · 2026</span><strong lang="en">APG-GS: Adaptive Point-consistent Geometry for Interactive 3D Gaussian Splatting</strong><span class="author"><b>권상민</b>, 계희원</span></a>
-<a href="https://doi.org/10.15701/kcgs.2026.32.3.35"><span class="venue">한국컴퓨터그래픽스학회논문지 · 2026</span><strong>독립 속도 상태를 이용한 HP-ChainMail 연조직 시뮬레이션</strong><span class="author"><b>권상민</b>, 김규원, 계희원</span></a>
-<a href="https://www.kci.go.kr/kciportal/landing/article.kci?arti_id=ART003312988"><span class="venue">멀티미디어학회논문지 · 2026</span><strong>쿼터니언 기반 공분산 회전 동기화를 이용한 3D Gaussian Splatting의 국소 회전 변형 안정화 기법</strong><span class="author"><b>권상민</b>, 계희원</span></a>
-</div></div></section></main><footer><div class="wrap foot"><div><span class="brand">Sangmin Kwon</span><p>한성대학교 컴퓨터공학 석사 · 3D 비전 / 컴퓨터 그래픽스</p></div><div class="footlinks"><a href="https://github.com/minn-k">GitHub</a><a href="https://orcid.org/0009-0005-8648-7386">ORCID</a><a href="#top">맨 위로</a></div></div></footer></body></html>
+<body>
+<header>
+  <h1 lang="en">Sangmin Kwon</h1>
+  <nav aria-label="연구 섹션">
+    <a href="#apg-gs">APG-GS</a>
+    <a href="#qt-vdr">Qt-VDR</a>
+    <a href="#generative-3dgs">Generative 3DGS</a>
+  </nav>
+</header>
+<main>
+  <section id="apg-gs" aria-labelledby="apg-title">
+    <h2 id="apg-title">APG-GS</h2>
+      <figure>
+        <video controls playsinline preload="none" poster="assets/prior_research_demo.jpg" aria-label="APG-GS 실시간 변형">
+          <source src="assets/prior_research_demo.mp4" type="video/mp4">
+          <a href="assets/prior_research_demo.mp4">APG-GS 실시간 변형</a>
+        </video>
+      </figure>
+  </section>
+  <section id="qt-vdr" aria-labelledby="vdr-title">
+    <h2 id="vdr-title">Qt-VDR</h2>
+    <div class="grid">
+      <figure>
+        <video controls playsinline preload="none" poster="assets/QT.jpg" aria-label="macOS · 치아 메시와 볼륨 렌더링">
+          <source src="assets/QT.mp4" type="video/mp4">
+          <a href="assets/QT.mp4">macOS · 치아 메시와 볼륨 렌더링</a>
+        </video>
+        <figcaption>macOS · 치아 메시와 볼륨 렌더링</figcaption>
+      </figure>
+      <figure>
+        <video controls playsinline preload="none" poster="assets/VDR.jpg" aria-label="Windows · HP-ChainMail 속도 감쇠 비교">
+          <source src="assets/VDR.mp4" type="video/mp4">
+          <a href="assets/VDR.mp4">Windows · HP-ChainMail 속도 감쇠 비교</a>
+        </video>
+        <figcaption>Windows · HP-ChainMail 속도 감쇠 비교</figcaption>
+      </figure>
+    </div>
+  </section>
+  <section id="generative-3dgs" aria-labelledby="generative-title">
+    <h2 id="generative-title">Generative 3DGS</h2>
+    <div class="series">
+      <h3>부위 분할</h3>
+      <div class="grid">
+      <figure>
+        <video controls playsinline preload="none" poster="assets/bear_sem_parts.jpg" aria-label="곰 인형">
+          <source src="assets/bear_sem_parts.mp4" type="video/mp4">
+          <a href="assets/bear_sem_parts.mp4">곰 인형</a>
+        </video>
+        <figcaption>곰 인형</figcaption>
+      </figure>
+      <figure>
+        <video controls playsinline preload="none" poster="assets/robot_sem_parts.jpg" aria-label="로봇">
+          <source src="assets/robot_sem_parts.mp4" type="video/mp4">
+          <a href="assets/robot_sem_parts.mp4">로봇</a>
+        </video>
+        <figcaption>로봇</figcaption>
+      </figure>
+      </div>
+    </div>
+    <div class="series">
+      <h3>변형</h3>
+      <div class="grid three">
+      <figure>
+        <video controls playsinline preload="none" poster="assets/gen_bear_edit.jpg" aria-label="곰 인형 · 당기기">
+          <source src="assets/gen_bear_edit.mp4" type="video/mp4">
+          <a href="assets/gen_bear_edit.mp4">곰 인형 · 당기기</a>
+        </video>
+        <figcaption>곰 인형 · 당기기</figcaption>
+      </figure>
+      <figure>
+        <video controls playsinline preload="none" poster="assets/robot_part_shake.jpg" aria-label="로봇 · 부위별 강성 비교">
+          <source src="assets/robot_part_shake.mp4" type="video/mp4">
+          <a href="assets/robot_part_shake.mp4">로봇 · 부위별 강성 비교</a>
+        </video>
+        <figcaption>로봇 · 부위별 강성 비교</figcaption>
+      </figure>
+      <figure>
+        <video controls playsinline preload="none" poster="assets/gen_plant_edit.jpg" aria-label="식물 · 당기기">
+          <source src="assets/gen_plant_edit.mp4" type="video/mp4">
+          <a href="assets/gen_plant_edit.mp4">식물 · 당기기</a>
+        </video>
+        <figcaption>식물 · 당기기</figcaption>
+      </figure>
+      </div>
+    </div>
+  </section>
+</main>
+<script>
+  const videos = [...document.querySelectorAll("video")];
+  for (const active of videos) {
+    active.addEventListener("play", () => {
+      for (const other of videos) {
+        if (other !== active && !other.paused) other.pause();
+      }
+    });
+  }
+</script>
+</body>
+</html>
