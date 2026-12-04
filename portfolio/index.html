@@ -30,10 +30,16 @@
     a:focus-visible, video:focus-visible { outline: 2px solid #296b45; outline-offset: 4px; }
     section { padding: clamp(2.25rem, 5vw, 4.4rem) 0; border-bottom: 1px solid var(--rule); }
     section:last-child { border: 0; }
-    h2 { font-size: clamp(2rem, 4vw, 3.25rem); line-height: 1.1; font-weight: 600; letter-spacing: -.065em; margin-bottom: clamp(1rem, 2.2vw, 1.65rem); }
+    h2 { font-size: clamp(2rem, 4vw, 3.25rem); line-height: 1.1; font-weight: 600; letter-spacing: -.065em; margin-bottom: clamp(1rem, 2.2vw, 1.65rem); word-break: keep-all; }
     h3 { font-size: 1.06rem; line-height: 1.3; font-weight: 630; letter-spacing: -.035em; margin-bottom: .7rem; }
     video { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: contain; background: #080909; border-radius: 5px; }
+    .paper { margin: calc(-.55 * clamp(1rem, 2.2vw, 1.65rem)) 0 1.15rem; color: var(--muted); font-size: .95rem; line-height: 1.55; }
+    .paper a { color: #28573c; font-weight: 620; text-decoration: underline; text-underline-offset: .23em; }
+    .paper a:hover { color: #102e1c; }
     .research-intro { max-width: 54rem; margin: 0 0 .9rem; color: #404a43; font-size: 1rem; line-height: 1.8; word-break: keep-all; }
+    .tech { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: .4rem 1.1rem; max-width: 54rem; margin: 0 0 1.1rem; padding: .85rem 1rem; background: #f0f2ee; border-radius: 5px; font-size: .92rem; line-height: 1.6; }
+    .tech dt { color: #28573c; font-weight: 650; }
+    .tech dd { margin: 0; color: #404a43; word-break: keep-all; }
     .resources { display: flex; flex-wrap: wrap; gap: .65rem 1.25rem; margin-bottom: 1.45rem; }
     .resources a { color: #28573c; font-size: .9rem; font-weight: 620; text-decoration: underline; text-underline-offset: .23em; }
     .resources a:hover { color: #102e1c; }
@@ -49,6 +55,8 @@
       .greeting { margin-top: .3rem; font-size: .94rem; }
       .motion { font-size: .78rem; }
       .resources { margin-bottom: 1.1rem; }
+      .tech { grid-template-columns: minmax(0, 1fr); gap: .1rem; padding: .8rem .9rem; }
+      .tech dd + dt { margin-top: .45rem; }
       nav { gap: .8rem; }
       nav a { font-size: .81rem; }
       .video-list { gap: 1.4rem; }
@@ -61,7 +69,7 @@
 <header class="hero">
   <div class="topline">
     <nav aria-label="연구 섹션">
-      <a href="#apg-gs">APG-GS</a>
+      <a href="#apg-gs">3DGS 실시간 변형</a>
       <a href="#qt-vdr">Qt-VDR</a>
       <a href="#generative-3dgs">Generative 3DGS</a>
     </nav>
@@ -79,11 +87,16 @@
 </header>
 <main>
   <section id="apg-gs" aria-labelledby="apg-title">
-    <h2 id="apg-title">APG-GS</h2>
+    <h2 id="apg-title">3D Gaussian Splatting 실시간 변형</h2>
+    <p class="paper"><a href="https://doi.org/10.1109/MCG.2026.3724875" lang="en">APG-GS: Adaptive Point-consistent Geometry for Interactive 3D Gaussian Splatting</a> · IEEE CG&amp;A, 2026</p>
     <p class="research-intro">사진으로 복원한 3D 장면에서 한 지점을 당기면 연결된 가우시안이 함께 움직입니다. 이때 각 가우시안의 방향과 크기도 갱신해 늘어난 표면이 이어지도록 했습니다.</p>
+    <dl class="tech">
+      <dt>대상</dt><dd>사진으로 학습한 3DGS 장면 (메시 없이 가우시안을 직접 변형)</dd>
+      <dt>방법</dt><dd>가우시안 유사도 그래프 · ChainMail / XPBD 제약 전파 · 극분해 기반 공분산 갱신</dd>
+      <dt>구현</dt><dd>C++ · CUDA · OpenGL (SIBR 3DGS 뷰어 확장)</dd>
+    </dl>
     <div class="resources">
       <a href="https://github.com/minn-k/apg-gs-chainmail">GitHub 코드</a>
-      <a href="https://doi.org/10.1109/MCG.2026.3724875">IEEE CG&amp;A 논문</a>
       <a href="https://www.youtube.com/watch?v=zsmU4-cn7YI">YouTube에서 보기</a>
     </div>
     <iframe class="apg-player" src="https://www.youtube-nocookie.com/embed/zsmU4-cn7YI" loading="lazy" title="APG-GS Demo – Mesh-free Structural Deformation" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
@@ -91,6 +104,10 @@
   <section id="qt-vdr" aria-labelledby="vdr-title">
     <h2 id="vdr-title">Qt-VDR</h2>
     <p class="research-intro">macOS에서는 치아 메시와 CT 볼륨을 나란히 보며 내부 구조를 탐색하는 뷰어를 만들었습니다. Windows에서는 조직을 당겼다 놓았을 때 감쇠 방식에 따라 잔진동이 어떻게 달라지는지 비교했습니다.</p>
+    <dl class="tech">
+      <dt>macOS</dt><dd>Qt · OpenGL / GLSL — 치아 메시 렌더링, 3D 텍스처 레이캐스팅 볼륨 렌더링, 전달 함수 편집</dd>
+      <dt>Windows</dt><dd>Qt 6 · C++ · CUDA — GPU 볼륨 레이캐스팅, HP-ChainMail에 독립 속도 상태를 더한 감쇠 변형 (한국컴퓨터그래픽스학회 논문지, 2026)</dd>
+    </dl>
     <div class="resources"><a href="https://github.com/minn-k/3d-representation/tree/main/site/portfolio/qt-vdr">GitHub 데모 자료</a></div>
     <div class="video-list">
       <figure>
@@ -112,6 +129,11 @@
   <section id="generative-3dgs" aria-labelledby="generative-title">
     <h2 id="generative-title">Generative 3DGS</h2>
     <p class="research-intro">텍스트와 이미지로 생성한 3D 가우시안을 떨어뜨리거나 당길 수 있게 만들었습니다. 로봇은 몸통과 팔을 나누고 서로 다른 강성을 적용해, 흔들었을 때 부위마다 움직임이 달라지도록 했습니다.</p>
+    <dl class="tech">
+      <dt>생성</dt><dd>텍스트 → 이미지 (SDXL-Turbo) → TRELLIS로 3D 가우시안 생성</dd>
+      <dt>분할</dt><dd>입력 이미지에서 찾은 부위 마스크 (Grounding DINO · SAM)를 TRELLIS 생성 과정의 어텐션과 내부 특징으로 3D 가우시안에 옮겨 부위별로 분리</dd>
+      <dt>변형</dt><dd>APG-GS 변형 엔진 — 가우시안 유사도 그래프 위 XPBD, 부위별 강성 적용</dd>
+    </dl>
     <div class="resources"><a href="https://github.com/minn-k/3d-representation/tree/main/demos/generative-3d">GitHub 코드</a></div>
     <figure class="series">
       <video controls playsinline preload="none" width="1920" height="1080" style="--frame-ratio: 1920/1080" poster="assets/letters_drop.jpg" aria-label="생성한 3D 문자의 낙하와 충돌">
