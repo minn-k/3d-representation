@@ -14,11 +14,14 @@
     * { box-sizing: border-box; }
     html { background: #fafaf8; scroll-padding-top: 1.5rem; }
     body { margin: 0; color: var(--ink); font: 1rem/1.5 Inter, "Segoe UI", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; }
-    .hero, main { width: min(1120px, calc(100% - 8vw)); margin-inline: auto; }
+    .topline, main { width: min(1120px, calc(100% - 8vw)); margin-inline: auto; }
     .topline { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 1rem; }
-    .hero-stage { position: relative; overflow: hidden; background: #000; border-radius: 6px; color: #fff; }
-    video.hero-film { display: block; width: 100%; height: auto; aspect-ratio: 1920 / 1048; object-fit: contain; background: #000; border-radius: 0; }
-    .hero-copy { position: absolute; left: 1.25rem; bottom: .75rem; max-width: calc(100% - 2.5rem); padding: .3rem .7rem; background: rgba(0,0,0,.78); border-radius: 4px; }
+    /* The source video is 1920x1048 with 142px of black above and below the picture; 1920/760 shows only the picture. */
+    .hero-stage { position: relative; overflow: hidden; width: min(1280px, 100%); margin-inline: auto; aspect-ratio: 1920 / 760; background: #000; color: #fff; }
+    video.hero-film { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; background: #000; border-radius: 0; }
+    .hero-stage::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to top, rgba(0,0,0,.6) 0%, rgba(0,0,0,.26) 24%, rgba(0,0,0,0) 46%); }
+    .hero-copy { position: absolute; z-index: 1; left: clamp(1.25rem, 3vw, 2.5rem); bottom: clamp(1rem, 2.4vw, 1.9rem); max-width: calc(100% - 2.5rem); text-shadow: 0 1px 2px rgba(0,0,0,.5), 0 2px 18px rgba(0,0,0,.45); }
+    @media (min-width: 1281px) { .hero-stage { border-radius: 6px; } }
     .greeting { margin: .2rem 0 0; font-size: .97rem; line-height: 1.45; word-break: keep-all; }
     .motion { background: transparent; color: var(--muted); border: 1px solid #b8c1b9; border-radius: 4px; padding: .3rem .65rem; font: inherit; font-size: .83rem; cursor: pointer; }
     .motion:focus-visible { outline: 2px solid #296b45; outline-offset: 4px; }
@@ -49,9 +52,12 @@
     .series + .series { margin-top: 2.25rem; }
     figcaption { margin-top: .52rem; color: var(--muted); font-size: .92rem; font-weight: 580; word-break: keep-all; }
     @media (max-width: 680px) {
-      .hero, main { width: calc(100% - 2.25rem); }
+      .topline, main { width: calc(100% - 2.25rem); }
       .topline { align-items: center; flex-wrap: wrap; gap: .5rem; padding-block: .75rem; }
-      .hero-copy { position: static; max-width: none; padding: .8rem 1rem 1rem; background: #000; }
+      .hero-stage { aspect-ratio: auto; }
+      video.hero-film { position: static; height: auto; aspect-ratio: 1920 / 760; }
+      .hero-stage::after { display: none; }
+      .hero-copy { position: static; max-width: none; padding: .8rem 1.125rem 1rem; text-shadow: none; }
       .greeting { margin-top: .3rem; font-size: .94rem; }
       .motion { font-size: .78rem; }
       .resources { margin-bottom: 1.1rem; }
@@ -103,10 +109,11 @@
   </section>
   <section id="qt-vdr" aria-labelledby="vdr-title">
     <h2 id="vdr-title">Qt-VDR</h2>
+    <p class="paper"><a href="https://doi.org/10.15701/kcgs.2026.32.3.35">독립 속도 상태를 이용한 HP-ChainMail 연조직 시뮬레이션</a> · 한국컴퓨터그래픽스학회 논문지, 2026</p>
     <p class="research-intro">macOS에서는 치아 메시와 CT 볼륨을 나란히 보며 내부 구조를 탐색하는 뷰어를 만들었습니다. Windows에서는 조직을 당겼다 놓았을 때 감쇠 방식에 따라 잔진동이 어떻게 달라지는지 비교했습니다.</p>
     <dl class="tech">
       <dt>macOS</dt><dd>Qt · OpenGL / GLSL — 치아 메시 렌더링, 3D 텍스처 레이캐스팅 볼륨 렌더링, 전달 함수 편집</dd>
-      <dt>Windows</dt><dd>Qt 6 · C++ · CUDA — GPU 볼륨 레이캐스팅, HP-ChainMail에 독립 속도 상태를 더한 감쇠 변형 (한국컴퓨터그래픽스학회 논문지, 2026)</dd>
+      <dt>Windows</dt><dd>Qt 6 · C++ · CUDA — GPU 볼륨 레이캐스팅, HP-ChainMail에 독립 속도 상태를 더한 감쇠 변형</dd>
     </dl>
     <div class="resources"><a href="https://github.com/minn-k/3d-representation/tree/main/site/portfolio/qt-vdr">GitHub 데모 자료</a></div>
     <div class="video-list">
