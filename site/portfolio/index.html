@@ -14,21 +14,19 @@
     * { box-sizing: border-box; }
     html { background: #fafaf8; scroll-padding-top: 1.5rem; }
     body { margin: 0; color: var(--ink); font: 1rem/1.5 Inter, "Segoe UI", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; }
-    .hero-inner, main { width: min(1120px, calc(100% - 8vw)); margin-inline: auto; }
-    .hero { position: relative; isolation: isolate; overflow: hidden; background: #111714; color: #fff; }
-    .hero-film, .hero::after { position: absolute; inset: 0; width: 100%; height: 100%; }
-    .hero-film { z-index: -2; display: block; object-fit: cover; object-position: center 48%; border-radius: 0; }
-    .hero::after { content: ""; z-index: -1; pointer-events: none; background: linear-gradient(90deg,rgba(8,14,11,.91),rgba(8,14,11,.73) 40%,rgba(8,14,11,.20) 83%),linear-gradient(0deg,rgba(8,14,11,.38),transparent 70%); }
-    .hero-inner { min-height: clamp(270px,27vw,370px); padding-block: 1.35rem 2.25rem; display: flex; flex-direction: column; justify-content: space-between; gap: 3rem; }
-    .topline { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
-    .motion { background: rgba(8,14,11,.70); color: #f7faf7; border: 1px solid #a8b5a9; border-radius: 4px; padding: .32rem .66rem; cursor: pointer; font: inherit; font-size: .83rem; }
-    .greeting { margin: .75rem 0 0; color: #f2f5ef; font-size: 1.02rem; line-height: 1.7; word-break: keep-all; }
-    .hero a:focus-visible, .motion:focus-visible { outline: 2px solid #e0febf; outline-offset: 4px; }
+    .hero, main { width: min(1120px, calc(100% - 8vw)); margin-inline: auto; }
+    .topline { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 1rem; }
+    .hero-stage { position: relative; overflow: hidden; background: #000; border-radius: 6px; color: #fff; }
+    video.hero-film { display: block; width: 100%; height: auto; aspect-ratio: 1920 / 1048; object-fit: contain; background: #000; border-radius: 0; }
+    .hero-copy { position: absolute; left: 1.25rem; bottom: .75rem; max-width: calc(100% - 2.5rem); padding: .3rem .7rem; background: rgba(0,0,0,.78); border-radius: 4px; }
+    .greeting { margin: .2rem 0 0; font-size: .97rem; line-height: 1.45; word-break: keep-all; }
+    .motion { background: transparent; color: var(--muted); border: 1px solid #b8c1b9; border-radius: 4px; padding: .3rem .65rem; font: inherit; font-size: .83rem; cursor: pointer; }
+    .motion:focus-visible { outline: 2px solid #296b45; outline-offset: 4px; }
     h1, h2, h3, figure { margin: 0; }
     h1 { font-size: clamp(1.75rem, 3.3vw, 2.45rem); line-height: 1.16; font-weight: 650; letter-spacing: -.048em; }
     nav { display: flex; align-items: center; flex-wrap: wrap; gap: 1.5rem; }
-    nav a { color: #f4f6f1; text-shadow: 0 1px 4px #000; text-decoration: none; font-size: .88rem; font-weight: 550; }
-    nav a:hover, nav a:focus-visible { color: #fff; text-decoration: underline; text-underline-offset: .28em; }
+    nav a { color: var(--ink); text-decoration: none; font-size: .88rem; font-weight: 550; }
+    nav a:hover, nav a:focus-visible { color: #28573c; text-decoration: underline; text-underline-offset: .28em; }
     a:focus-visible, video:focus-visible { outline: 2px solid #296b45; outline-offset: 4px; }
     section { padding: clamp(2.25rem, 5vw, 4.4rem) 0; border-bottom: 1px solid var(--rule); }
     section:last-child { border: 0; }
@@ -40,20 +38,15 @@
     .resources a { color: #28573c; font-size: .9rem; font-weight: 620; text-decoration: underline; text-underline-offset: .23em; }
     .resources a:hover { color: #102e1c; }
     .apg-player { display: block; width: 100%; aspect-ratio: 16/9; border: 0; border-radius: 5px; background: #080909; }
-    @media (prefers-reduced-motion: reduce) {
-      .hero:not(.motion-enabled) .hero-film { visibility: hidden; }
-      .hero { background: #111714 url("assets/prior_research_demo.jpg") center / cover no-repeat; }
-    }
     .video-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(1.6rem, 3.3vw, 3rem); }
     main video { width: 100%; height: auto; aspect-ratio: var(--frame-ratio); }
     .series + .series { margin-top: 2.25rem; }
     figcaption { margin-top: .52rem; color: var(--muted); font-size: .92rem; font-weight: 580; word-break: keep-all; }
     @media (max-width: 680px) {
-      .hero-inner, main { width: calc(100% - 2.25rem); }
-      .hero-inner { min-height: 248px; padding-block: 1rem 1.8rem; gap: 2rem; }
-      .topline { align-items: flex-start; flex-wrap: wrap; gap: .6rem; }
-      .hero::after { background: linear-gradient(90deg,rgba(8,14,11,.84),rgba(8,14,11,.48)),linear-gradient(0deg,rgba(8,14,11,.56),transparent); }
-      .greeting { max-width: 27rem; font-size: .95rem; }
+      .hero, main { width: calc(100% - 2.25rem); }
+      .topline { align-items: center; flex-wrap: wrap; gap: .5rem; padding-block: .75rem; }
+      .hero-copy { position: static; max-width: none; padding: .8rem 1rem 1rem; background: #000; }
+      .greeting { margin-top: .3rem; font-size: .94rem; }
       .motion { font-size: .78rem; }
       .resources { margin-bottom: 1.1rem; }
       nav { gap: .8rem; }
@@ -66,19 +59,19 @@
 </head>
 <body>
 <header class="hero">
-  <video class="hero-film" autoplay muted loop playsinline aria-hidden="true" tabindex="-1" poster="assets/prior_research_demo.jpg">
-    <source src="assets/prior_research_demo.mp4" type="video/mp4">
-  </video>
-  <div class="hero-inner">
-    <div class="topline">
-      <nav aria-label="연구 섹션">
-        <a href="#apg-gs">APG-GS</a>
-        <a href="#qt-vdr">Qt-VDR</a>
-        <a href="#generative-3dgs">Generative 3DGS</a>
-      </nav>
-      <button class="motion" type="button" hidden>배경 영상 일시정지</button>
-    </div>
-    <div>
+  <div class="topline">
+    <nav aria-label="연구 섹션">
+      <a href="#apg-gs">APG-GS</a>
+      <a href="#qt-vdr">Qt-VDR</a>
+      <a href="#generative-3dgs">Generative 3DGS</a>
+    </nav>
+    <button class="motion" type="button" hidden>배경 영상 일시정지</button>
+  </div>
+  <div class="hero-stage">
+    <video class="hero-film" width="1920" height="1048" autoplay muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1" poster="assets/prior_research_demo.jpg">
+      <source src="assets/prior_research_demo.mp4" type="video/mp4">
+    </video>
+    <div class="hero-copy">
       <h1 lang="en">Sangmin Kwon</h1>
       <p class="greeting">안녕하세요. 3D 비전과 컴퓨터 그래픽스를 연구하는 권상민입니다.</p>
     </div>
@@ -177,28 +170,19 @@
 <script>
   const background = document.querySelector(".hero-film");
   const control = document.querySelector(".motion");
-  const prefersStill = window.matchMedia("(prefers-reduced-motion: reduce)");
   function syncControl() {
     control.textContent = background.paused ? "배경 영상 재생" : "배경 영상 일시정지";
   }
-  function applyMotionPreference() {
-    document.querySelector(".hero").classList.remove("motion-enabled");
-    if (prefersStill.matches) background.pause();
-    else background.play().catch(syncControl);
-    syncControl();
-  }
   background.muted = true;
-  control.hidden = false;
-  background.addEventListener("play", syncControl);
+  background.addEventListener("playing", syncControl);
   background.addEventListener("pause", syncControl);
   control.addEventListener("click", () => {
-    if (background.paused) {
-      document.querySelector(".hero").classList.add("motion-enabled");
-      background.play().catch(syncControl);
-    } else background.pause();
+    if (background.paused) background.play().catch(syncControl);
+    else background.pause();
   });
-  prefersStill.addEventListener("change", applyMotionPreference);
-  applyMotionPreference();
+  control.hidden = false;
+  syncControl();
+  background.play().catch(syncControl);
 
   const videos = [...document.querySelectorAll("main video")];
   for (const active of videos) {
