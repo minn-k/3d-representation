@@ -14,27 +14,48 @@
     * { box-sizing: border-box; }
     html { background: #fafaf8; scroll-padding-top: 1.5rem; }
     body { margin: 0; color: var(--ink); font: 1rem/1.5 Inter, "Segoe UI", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; }
-    header, main { width: min(1120px, calc(100% - 8vw)); margin-inline: auto; }
-    header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 76px; border-bottom: 1px solid var(--rule); }
+    .hero-inner, main { width: min(1120px, calc(100% - 8vw)); margin-inline: auto; }
+    .hero { position: relative; isolation: isolate; overflow: hidden; background: #111714; color: #fff; }
+    .hero-film, .hero::after { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .hero-film { z-index: -2; display: block; object-fit: cover; object-position: center 48%; border-radius: 0; }
+    .hero::after { content: ""; z-index: -1; pointer-events: none; background: linear-gradient(90deg,rgba(8,14,11,.91),rgba(8,14,11,.73) 40%,rgba(8,14,11,.20) 83%),linear-gradient(0deg,rgba(8,14,11,.38),transparent 70%); }
+    .hero-inner { min-height: clamp(270px,27vw,370px); padding-block: 1.35rem 2.25rem; display: flex; flex-direction: column; justify-content: space-between; gap: 3rem; }
+    .topline { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+    .motion { background: rgba(8,14,11,.70); color: #f7faf7; border: 1px solid #a8b5a9; border-radius: 4px; padding: .32rem .66rem; cursor: pointer; font: inherit; font-size: .83rem; }
+    .greeting { margin: .75rem 0 0; color: #f2f5ef; font-size: 1.02rem; line-height: 1.7; word-break: keep-all; }
+    .hero a:focus-visible, .motion:focus-visible { outline: 2px solid #e0febf; outline-offset: 4px; }
     h1, h2, h3, figure { margin: 0; }
-    h1 { font-size: 1.18rem; font-weight: 650; letter-spacing: -.048em; }
+    h1 { font-size: clamp(1.75rem, 3.3vw, 2.45rem); line-height: 1.16; font-weight: 650; letter-spacing: -.048em; }
     nav { display: flex; align-items: center; flex-wrap: wrap; gap: 1.5rem; }
-    nav a { color: var(--muted); text-decoration: none; font-size: .88rem; font-weight: 550; }
-    nav a:hover, nav a:focus-visible { color: var(--ink); text-decoration: underline; text-underline-offset: .28em; }
+    nav a { color: #f4f6f1; text-shadow: 0 1px 4px #000; text-decoration: none; font-size: .88rem; font-weight: 550; }
+    nav a:hover, nav a:focus-visible { color: #fff; text-decoration: underline; text-underline-offset: .28em; }
     a:focus-visible, video:focus-visible { outline: 2px solid #296b45; outline-offset: 4px; }
     section { padding: clamp(2.25rem, 5vw, 4.4rem) 0; border-bottom: 1px solid var(--rule); }
     section:last-child { border: 0; }
     h2 { font-size: clamp(2rem, 4vw, 3.25rem); line-height: 1.1; font-weight: 600; letter-spacing: -.065em; margin-bottom: clamp(1rem, 2.2vw, 1.65rem); }
     h3 { font-size: 1.06rem; line-height: 1.3; font-weight: 630; letter-spacing: -.035em; margin-bottom: .7rem; }
     video { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: contain; background: #080909; border-radius: 5px; }
-    #apg-gs video { aspect-ratio: 1920 / 1048; }
+    .research-intro { max-width: 54rem; margin: 0 0 .9rem; color: #404a43; font-size: 1rem; line-height: 1.8; word-break: keep-all; }
+    .resources { display: flex; flex-wrap: wrap; gap: .65rem 1.25rem; margin-bottom: 1.45rem; }
+    .resources a { color: #28573c; font-size: .9rem; font-weight: 620; text-decoration: underline; text-underline-offset: .23em; }
+    .resources a:hover { color: #102e1c; }
+    .apg-player { display: block; width: 100%; aspect-ratio: 16/9; border: 0; border-radius: 5px; background: #080909; }
+    @media (prefers-reduced-motion: reduce) {
+      .hero:not(.motion-enabled) .hero-film { visibility: hidden; }
+      .hero { background: #111714 url("assets/prior_research_demo.jpg") center / cover no-repeat; }
+    }
     .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
     .three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .series + .series { margin-top: 2.25rem; }
     figcaption { margin-top: .52rem; color: var(--muted); font-size: .92rem; font-weight: 580; word-break: keep-all; }
     @media (max-width: 680px) {
-      header, main { width: calc(100% - 2.25rem); }
-      header { min-height: 68px; flex-wrap: wrap; gap: .45rem 1rem; padding-block: .85rem; }
+      .hero-inner, main { width: calc(100% - 2.25rem); }
+      .hero-inner { min-height: 248px; padding-block: 1rem 1.8rem; gap: 2rem; }
+      .topline { align-items: flex-start; flex-wrap: wrap; gap: .6rem; }
+      .hero::after { background: linear-gradient(90deg,rgba(8,14,11,.84),rgba(8,14,11,.48)),linear-gradient(0deg,rgba(8,14,11,.56),transparent); }
+      .greeting { max-width: 27rem; font-size: .95rem; }
+      .motion { font-size: .78rem; }
+      .resources { margin-bottom: 1.1rem; }
       nav { gap: .8rem; }
       nav a { font-size: .81rem; }
       .grid, .three { grid-template-columns: 1fr; gap: 1.4rem; }
@@ -44,26 +65,40 @@
   </style>
 </head>
 <body>
-<header>
-  <h1 lang="en">Sangmin Kwon</h1>
-  <nav aria-label="연구 섹션">
-    <a href="#apg-gs">APG-GS</a>
-    <a href="#qt-vdr">Qt-VDR</a>
-    <a href="#generative-3dgs">Generative 3DGS</a>
-  </nav>
+<header class="hero">
+  <video class="hero-film" autoplay muted loop playsinline aria-hidden="true" tabindex="-1" poster="assets/prior_research_demo.jpg">
+    <source src="assets/prior_research_demo.mp4" type="video/mp4">
+  </video>
+  <div class="hero-inner">
+    <div class="topline">
+      <nav aria-label="연구 섹션">
+        <a href="#apg-gs">APG-GS</a>
+        <a href="#qt-vdr">Qt-VDR</a>
+        <a href="#generative-3dgs">Generative 3DGS</a>
+      </nav>
+      <button class="motion" type="button" hidden>배경 영상 일시정지</button>
+    </div>
+    <div>
+      <h1 lang="en">Sangmin Kwon</h1>
+      <p class="greeting">안녕하세요. 3D 비전과 컴퓨터 그래픽스를 연구하는 권상민입니다.</p>
+    </div>
+  </div>
 </header>
 <main>
   <section id="apg-gs" aria-labelledby="apg-title">
     <h2 id="apg-title">APG-GS</h2>
-      <figure>
-        <video controls playsinline preload="none" poster="assets/prior_research_demo.jpg" aria-label="APG-GS 실시간 변형">
-          <source src="assets/prior_research_demo.mp4" type="video/mp4">
-          <a href="assets/prior_research_demo.mp4">APG-GS 실시간 변형</a>
-        </video>
-      </figure>
+    <p class="research-intro">사진으로 복원한 3D 장면에서 한 지점을 당기면 연결된 가우시안이 함께 움직입니다. 이때 각 가우시안의 방향과 크기도 갱신해 늘어난 표면이 이어지도록 했습니다.</p>
+    <div class="resources">
+      <a href="https://github.com/minn-k/apg-gs-chainmail">GitHub 코드</a>
+      <a href="https://doi.org/10.1109/MCG.2026.3724875">IEEE CG&amp;A 논문</a>
+      <a href="https://www.youtube.com/watch?v=zsmU4-cn7YI">YouTube에서 보기</a>
+    </div>
+    <iframe class="apg-player" src="https://www.youtube-nocookie.com/embed/zsmU4-cn7YI" loading="lazy" title="APG-GS Demo – Mesh-free Structural Deformation" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
   </section>
   <section id="qt-vdr" aria-labelledby="vdr-title">
     <h2 id="vdr-title">Qt-VDR</h2>
+    <p class="research-intro">macOS에서는 치아 메시와 CT 볼륨을 나란히 보며 내부 구조를 탐색하는 뷰어를 만들었습니다. Windows에서는 조직을 당겼다 놓았을 때 감쇠 방식에 따라 잔진동이 어떻게 달라지는지 비교했습니다.</p>
+    <div class="resources"><a href="https://github.com/minn-k/3d-representation/tree/main/site/portfolio/qt-vdr">GitHub 데모 자료</a></div>
     <div class="grid">
       <figure>
         <video controls playsinline preload="none" poster="assets/QT.jpg" aria-label="macOS · 치아 메시와 볼륨 렌더링">
@@ -83,6 +118,8 @@
   </section>
   <section id="generative-3dgs" aria-labelledby="generative-title">
     <h2 id="generative-title">Generative 3DGS</h2>
+    <p class="research-intro">텍스트와 이미지로 생성한 3D 가우시안을 부위별로 나누고, 각 부위에 다른 강성을 적용했습니다. 로봇을 흔드는 장면에서는 몸통이 형태를 유지하는 동안 팔은 더 유연하게 움직입니다.</p>
+    <div class="resources"><a href="https://github.com/minn-k/3d-representation/tree/main/demos/generative-3d">GitHub 코드</a></div>
     <div class="series">
       <h3>부위 분할</h3>
       <div class="grid">
@@ -131,7 +168,32 @@
   </section>
 </main>
 <script>
-  const videos = [...document.querySelectorAll("video")];
+  const background = document.querySelector(".hero-film");
+  const control = document.querySelector(".motion");
+  const prefersStill = window.matchMedia("(prefers-reduced-motion: reduce)");
+  function syncControl() {
+    control.textContent = background.paused ? "배경 영상 재생" : "배경 영상 일시정지";
+  }
+  function applyMotionPreference() {
+    document.querySelector(".hero").classList.remove("motion-enabled");
+    if (prefersStill.matches) background.pause();
+    else background.play().catch(syncControl);
+    syncControl();
+  }
+  background.muted = true;
+  control.hidden = false;
+  background.addEventListener("play", syncControl);
+  background.addEventListener("pause", syncControl);
+  control.addEventListener("click", () => {
+    if (background.paused) {
+      document.querySelector(".hero").classList.add("motion-enabled");
+      background.play().catch(syncControl);
+    } else background.pause();
+  });
+  prefersStill.addEventListener("change", applyMotionPreference);
+  applyMotionPreference();
+
+  const videos = [...document.querySelectorAll("main video")];
   for (const active of videos) {
     active.addEventListener("play", () => {
       for (const other of videos) {
