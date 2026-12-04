@@ -44,8 +44,8 @@
       .hero:not(.motion-enabled) .hero-film { visibility: hidden; }
       .hero { background: #111714 url("assets/prior_research_demo.jpg") center / cover no-repeat; }
     }
-    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
-    .three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .video-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(1.6rem, 3.3vw, 3rem); }
+    main video { width: 100%; height: auto; aspect-ratio: var(--frame-ratio); }
     .series + .series { margin-top: 2.25rem; }
     figcaption { margin-top: .52rem; color: var(--muted); font-size: .92rem; font-weight: 580; word-break: keep-all; }
     @media (max-width: 680px) {
@@ -58,7 +58,7 @@
       .resources { margin-bottom: 1.1rem; }
       nav { gap: .8rem; }
       nav a { font-size: .81rem; }
-      .grid, .three { grid-template-columns: 1fr; gap: 1.4rem; }
+      .video-list { gap: 1.4rem; }
       section { padding-block: 2.15rem; }
       .series + .series { margin-top: 1.7rem; }
     }
@@ -99,16 +99,16 @@
     <h2 id="vdr-title">Qt-VDR</h2>
     <p class="research-intro">macOS에서는 치아 메시와 CT 볼륨을 나란히 보며 내부 구조를 탐색하는 뷰어를 만들었습니다. Windows에서는 조직을 당겼다 놓았을 때 감쇠 방식에 따라 잔진동이 어떻게 달라지는지 비교했습니다.</p>
     <div class="resources"><a href="https://github.com/minn-k/3d-representation/tree/main/site/portfolio/qt-vdr">GitHub 데모 자료</a></div>
-    <div class="grid">
+    <div class="video-list">
       <figure>
-        <video controls playsinline preload="none" poster="assets/QT.jpg" aria-label="macOS · 치아 메시와 볼륨 렌더링">
+        <video controls playsinline preload="none" width="1108" height="720" style="--frame-ratio: 1108/720" poster="assets/QT.jpg" aria-label="macOS · 치아 메시와 볼륨 렌더링">
           <source src="assets/QT.mp4" type="video/mp4">
           <a href="assets/QT.mp4">macOS · 치아 메시와 볼륨 렌더링</a>
         </video>
         <figcaption>macOS · 치아 메시와 볼륨 렌더링</figcaption>
       </figure>
       <figure>
-        <video controls playsinline preload="none" poster="assets/VDR.jpg" aria-label="Windows · HP-ChainMail 속도 감쇠 비교">
+        <video controls playsinline preload="none" width="1280" height="684" style="--frame-ratio: 1280/684" poster="assets/VDR.jpg" aria-label="Windows · HP-ChainMail 속도 감쇠 비교">
           <source src="assets/VDR.mp4" type="video/mp4">
           <a href="assets/VDR.mp4">Windows · HP-ChainMail 속도 감쇠 비교</a>
         </video>
@@ -118,20 +118,27 @@
   </section>
   <section id="generative-3dgs" aria-labelledby="generative-title">
     <h2 id="generative-title">Generative 3DGS</h2>
-    <p class="research-intro">텍스트와 이미지로 생성한 3D 가우시안을 부위별로 나누고, 각 부위에 다른 강성을 적용했습니다. 로봇을 흔드는 장면에서는 몸통이 형태를 유지하는 동안 팔은 더 유연하게 움직입니다.</p>
+    <p class="research-intro">텍스트와 이미지로 생성한 3D 가우시안을 떨어뜨리거나 당길 수 있게 만들었습니다. 로봇은 몸통과 팔을 나누고 서로 다른 강성을 적용해, 흔들었을 때 부위마다 움직임이 달라지도록 했습니다.</p>
     <div class="resources"><a href="https://github.com/minn-k/3d-representation/tree/main/demos/generative-3d">GitHub 코드</a></div>
+    <figure class="series">
+      <video controls playsinline preload="none" width="1920" height="1080" style="--frame-ratio: 1920/1080" poster="assets/letters_drop.jpg" aria-label="생성한 3D 문자의 낙하와 충돌">
+        <source src="assets/letters_drop.mp4" type="video/mp4">
+        <a href="assets/letters_drop.mp4">문자 낙하와 충돌</a>
+      </video>
+      <figcaption>문자 낙하와 충돌</figcaption>
+    </figure>
     <div class="series">
       <h3>부위 분할</h3>
-      <div class="grid">
+      <div class="video-list">
       <figure>
-        <video controls playsinline preload="none" poster="assets/bear_sem_parts.jpg" aria-label="곰 인형">
+        <video controls playsinline preload="none" width="960" height="480" style="--frame-ratio: 960/480" poster="assets/bear_sem_parts.jpg" aria-label="곰 인형">
           <source src="assets/bear_sem_parts.mp4" type="video/mp4">
           <a href="assets/bear_sem_parts.mp4">곰 인형</a>
         </video>
         <figcaption>곰 인형</figcaption>
       </figure>
       <figure>
-        <video controls playsinline preload="none" poster="assets/robot_sem_parts.jpg" aria-label="로봇">
+        <video controls playsinline preload="none" width="960" height="480" style="--frame-ratio: 960/480" poster="assets/robot_sem_parts.jpg" aria-label="로봇">
           <source src="assets/robot_sem_parts.mp4" type="video/mp4">
           <a href="assets/robot_sem_parts.mp4">로봇</a>
         </video>
@@ -141,23 +148,23 @@
     </div>
     <div class="series">
       <h3>변형</h3>
-      <div class="grid three">
+      <div class="video-list">
       <figure>
-        <video controls playsinline preload="none" poster="assets/gen_bear_edit.jpg" aria-label="곰 인형 · 당기기">
+        <video controls playsinline preload="none" width="1280" height="720" style="--frame-ratio: 1280/720" poster="assets/gen_bear_edit.jpg" aria-label="곰 인형 · 당기기">
           <source src="assets/gen_bear_edit.mp4" type="video/mp4">
           <a href="assets/gen_bear_edit.mp4">곰 인형 · 당기기</a>
         </video>
         <figcaption>곰 인형 · 당기기</figcaption>
       </figure>
       <figure>
-        <video controls playsinline preload="none" poster="assets/robot_part_shake.jpg" aria-label="로봇 · 부위별 강성 비교">
+        <video controls playsinline preload="none" width="1600" height="610" style="--frame-ratio: 1600/610" poster="assets/robot_part_shake.jpg" aria-label="로봇 · 부위별 강성 비교">
           <source src="assets/robot_part_shake.mp4" type="video/mp4">
           <a href="assets/robot_part_shake.mp4">로봇 · 부위별 강성 비교</a>
         </video>
         <figcaption>로봇 · 부위별 강성 비교</figcaption>
       </figure>
       <figure>
-        <video controls playsinline preload="none" poster="assets/gen_plant_edit.jpg" aria-label="식물 · 당기기">
+        <video controls playsinline preload="none" width="1280" height="720" style="--frame-ratio: 1280/720" poster="assets/gen_plant_edit.jpg" aria-label="식물 · 당기기">
           <source src="assets/gen_plant_edit.mp4" type="video/mp4">
           <a href="assets/gen_plant_edit.mp4">식물 · 당기기</a>
         </video>
